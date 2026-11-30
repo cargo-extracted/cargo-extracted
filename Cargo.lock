@@ -183,7 +183,7 @@ dependencies = [
 [[package]]
 name = "cargo-platform"
 version = "0.3.5"
-source = "git+https://github.com/rust-lang/cargo.git?rev=ae8f06eb41b8c4a534d0f280f1b9d287f45ead73#ae8f06eb41b8c4a534d0f280f1b9d287f45ead73"
+source = "git+https://github.com/rust-lang/cargo.git?rev=39eba940bf913a566c4763c836cbe24b9f975200#39eba940bf913a566c4763c836cbe24b9f975200"
 dependencies = [
  "serde",
  "serde_core",
@@ -192,7 +192,7 @@ dependencies = [
 [[package]]
 name = "cargo-util"
 version = "0.4.0"
-source = "git+https://github.com/rust-lang/cargo.git?rev=ae8f06eb41b8c4a534d0f280f1b9d287f45ead73#ae8f06eb41b8c4a534d0f280f1b9d287f45ead73"
+source = "git+https://github.com/rust-lang/cargo.git?rev=39eba940bf913a566c4763c836cbe24b9f975200#39eba940bf913a566c4763c836cbe24b9f975200"
 dependencies = [
  "anyhow",
  "core-foundation",
@@ -217,7 +217,7 @@ dependencies = [
 [[package]]
 name = "cargo-util-schemas"
 version = "0.18.0"
-source = "git+https://github.com/rust-lang/cargo.git?rev=ae8f06eb41b8c4a534d0f280f1b9d287f45ead73#ae8f06eb41b8c4a534d0f280f1b9d287f45ead73"
+source = "git+https://github.com/rust-lang/cargo.git?rev=39eba940bf913a566c4763c836cbe24b9f975200#39eba940bf913a566c4763c836cbe24b9f975200"
 dependencies = [
  "jiff",
  "semver",
