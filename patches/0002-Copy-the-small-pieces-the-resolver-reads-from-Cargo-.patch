@@ -38,7 +38,7 @@ Cargo's configuration deserializer.
 
 diff --git a/crates/cargo-resolver/src/compiler/compile_kind.rs b/crates/cargo-resolver/src/compiler/compile_kind.rs
 new file mode 100644
-index 000000000..6db5a8870
+index 0000000000000000000000000000000000000000..6db5a887031191241ffbfdbc06cbe7ce1674dc89
 --- /dev/null
 +++ b/crates/cargo-resolver/src/compiler/compile_kind.rs
 @@ -0,0 +1,184 @@
@@ -228,7 +228,7 @@ index 000000000..6db5a8870
 +}
 diff --git a/crates/cargo-resolver/src/context/value.rs b/crates/cargo-resolver/src/context/value.rs
 new file mode 100644
-index 000000000..6704508f1
+index 0000000000000000000000000000000000000000..6704508f1e0a79a165f626fd12a0ff462f8bf29a
 --- /dev/null
 +++ b/crates/cargo-resolver/src/context/value.rs
 @@ -0,0 +1,159 @@
@@ -393,7 +393,7 @@ index 000000000..6704508f1
 +}
 diff --git a/crates/cargo-resolver/src/sources/registry.rs b/crates/cargo-resolver/src/sources/registry.rs
 new file mode 100644
-index 000000000..629eeb941
+index 0000000000000000000000000000000000000000..629eeb941acb24b3ea66b832692f0af6e228c2a4
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/registry.rs
 @@ -0,0 +1,78 @@
@@ -477,7 +477,7 @@ index 000000000..629eeb941
 +}
 diff --git a/crates/cargo-resolver/src/sources/source.rs b/crates/cargo-resolver/src/sources/source.rs
 new file mode 100644
-index 000000000..d81aeef72
+index 0000000000000000000000000000000000000000..d81aeef7265435b74c5e573a197a5b8d66e0e1bb
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/source.rs
 @@ -0,0 +1,33 @@
@@ -516,7 +516,7 @@ index 000000000..d81aeef72
 +}
 diff --git a/crates/cargo-resolver/src/util/errors.rs b/crates/cargo-resolver/src/util/errors.rs
 new file mode 100644
-index 000000000..b5b2c728c
+index 0000000000000000000000000000000000000000..b5b2c728c0b745aec4e1b0212964be31910ab12b
 --- /dev/null
 +++ b/crates/cargo-resolver/src/util/errors.rs
 @@ -0,0 +1,47 @@
@@ -569,7 +569,7 @@ index 000000000..b5b2c728c
 +}
 diff --git a/crates/cargo-resolver/src/util/network/mod.rs b/crates/cargo-resolver/src/util/network/mod.rs
 new file mode 100644
-index 000000000..3fcaccf6a
+index 0000000000000000000000000000000000000000..3fcaccf6a11fd76c4d1f8c35b0134c395d856197
 --- /dev/null
 +++ b/crates/cargo-resolver/src/util/network/mod.rs
 @@ -0,0 +1,17 @@
@@ -592,7 +592,7 @@ index 000000000..3fcaccf6a
 +}
 diff --git a/crates/cargo-resolver/src/version.rs b/crates/cargo-resolver/src/version.rs
 new file mode 100644
-index 000000000..0823b4221
+index 0000000000000000000000000000000000000000..0823b42216c907bc98306c2008a1b97bf22b0ac3
 --- /dev/null
 +++ b/crates/cargo-resolver/src/version.rs
 @@ -0,0 +1,39 @@
@@ -637,7 +637,7 @@ index 000000000..0823b4221
 +}
 diff --git a/crates/cargo-resolver/src/workspace/parser.rs b/crates/cargo-resolver/src/workspace/parser.rs
 new file mode 100644
-index 000000000..5e4c9d411
+index 0000000000000000000000000000000000000000..5e4c9d411df4fabd2395b3aa743b0fc061390c45
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/parser.rs
 @@ -0,0 +1,11 @@
@@ -654,7 +654,7 @@ index 000000000..5e4c9d411
 +}
 diff --git a/crates/cargo-resolver/src/workspace/registry.rs b/crates/cargo-resolver/src/workspace/registry.rs
 new file mode 100644
-index 000000000..bec036c6e
+index 0000000000000000000000000000000000000000..bec036c6ecf720d1fc93e69b921d3764bd999dc4
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/registry.rs
 @@ -0,0 +1,47 @@

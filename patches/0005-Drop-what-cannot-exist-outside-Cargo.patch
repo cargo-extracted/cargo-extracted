@@ -23,7 +23,7 @@ name `cargo`, so its files, written against `cargo::…`, are unchanged.
  5 files changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/crates/cargo-resolver/src/resolver/mod.rs b/crates/cargo-resolver/src/resolver/mod.rs
-index d69607807..6b90eea10 100644
+index d696078071f076c74f604361d38752937df7ce2e..6b90eea10ae19eb01204e89d6f894a5e01916df0 100644
 --- a/crates/cargo-resolver/src/resolver/mod.rs
 +++ b/crates/cargo-resolver/src/resolver/mod.rs
 @@ -86,15 +86,15 @@ pub use self::version_prefs::PublishAgeViolation;
@@ -51,7 +51,7 @@ index d69607807..6b90eea10 100644
  /// Builds the list of all packages required to build the first argument.
  ///
 diff --git a/crates/cargo-resolver/src/workspace/dependency.rs b/crates/cargo-resolver/src/workspace/dependency.rs
-index 345c384c4..01781ab21 100644
+index 345c384c4bbfb7a3542f650f347242ca31a0de59..01781ab214803fedc67aacc7f59a7f4458cb0912 100644
 --- a/crates/cargo-resolver/src/workspace/dependency.rs
 +++ b/crates/cargo-resolver/src/workspace/dependency.rs
 @@ -451,7 +451,7 @@ impl Dependency {
@@ -73,7 +73,7 @@ index 345c384c4..01781ab21 100644
          is_lib: bool,
          target: Option<&str>,
 diff --git a/crates/cargo-resolver/src/workspace/features.rs b/crates/cargo-resolver/src/workspace/features.rs
-index 6befb82c3..db142c2a0 100644
+index 2775fa6dc67087f02515ccd07c98e3d8330d33d9..466137a12bfcfff569a8facf6bd52b24b929d79a 100644
 --- a/crates/cargo-resolver/src/workspace/features.rs
 +++ b/crates/cargo-resolver/src/workspace/features.rs
 @@ -125,6 +125,7 @@ use std::path::PathBuf;
@@ -83,8 +83,8 @@ index 6befb82c3..db142c2a0 100644
 +#[cfg(any())] // takes a `ProcessBuilder`; this crate does not run processes
  use cargo_util::ProcessBuilder;
  use serde::{Deserialize, Serialize};
- use tracing::debug;
-@@ -275,6 +276,7 @@ impl Edition {
+ 
+@@ -274,6 +275,7 @@ impl Edition {
  
      /// Updates the given [`ProcessBuilder`] to include the appropriate flags
      /// for setting the edition.
@@ -92,7 +92,7 @@ index 6befb82c3..db142c2a0 100644
      pub(crate) fn cmd_edition_arg(&self, cmd: &mut ProcessBuilder) {
          cmd.arg(format!("--edition={}", self));
          if !self.is_stable() {
-@@ -283,6 +285,7 @@ impl Edition {
+@@ -282,6 +284,7 @@ impl Edition {
      }
  
      /// Adds the appropriate argument to generate warnings for this edition.
@@ -101,7 +101,7 @@ index 6befb82c3..db142c2a0 100644
          use Edition::*;
          match self {
 diff --git a/crates/cargo-resolver/src/workspace/source_id.rs b/crates/cargo-resolver/src/workspace/source_id.rs
-index 6d71808c9..1b1c73219 100644
+index 6d71808c9eae32812d92193aad0ec133a1f9326d..1b1c73219c022956f0f2e4bcc72fdc70296c0796 100644
 --- a/crates/cargo-resolver/src/workspace/source_id.rs
 +++ b/crates/cargo-resolver/src/workspace/source_id.rs
 @@ -145,7 +145,7 @@ impl SourceId {
@@ -122,7 +122,7 @@ index 6d71808c9..1b1c73219 100644
          trace!("loading SourceId; {}", self);
          match self.inner.kind {
 diff --git a/crates/resolver-tests/Cargo.toml b/crates/resolver-tests/Cargo.toml
-index 2deddc0c9..a60379ee1 100644
+index 2deddc0c9a97b59a50b355467bfca56cb8df467e..a60379ee1d68ef83b26440f190b2a565795679a1 100644
 --- a/crates/resolver-tests/Cargo.toml
 +++ b/crates/resolver-tests/Cargo.toml
 @@ -5,7 +5,7 @@ edition.workspace = true

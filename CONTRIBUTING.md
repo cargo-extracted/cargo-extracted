@@ -99,9 +99,11 @@ It has to be `git am -3`, not `git apply`: `am` keeps the series as commits,
 which `export-patches` reads back with `git format-patch`, and `-3` is what
 lets upstream edits to moved files merge through the move. Done entirely by
 hand in a checkout of your own, `git am -3 patches/*.patch` at the target
-commit and `git format-patch -M --zero-commit --no-signature -o patches/
-<commit>..HEAD` produce the same files; the tool only adds resolving the
-target and regenerating the tree.
+commit and `git format-patch -M --full-index --zero-commit --no-signature -o
+patches/ <commit>..HEAD` produce the same files; the tool only adds resolving
+the target and regenerating the tree. `--full-index` matters in a fresh clone:
+it is made with `--filter=blob:none`, and `git am -3` can fetch the blob a
+patch was made against only by its full hash.
 
 To change the crate, do the same without a conflict: `sync <target>
 --keep-work`, amend the right commit in `.sync/work` (a fixup commit and

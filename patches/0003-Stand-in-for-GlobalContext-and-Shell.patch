@@ -23,7 +23,7 @@ on `cargo-util`, which does not build for WebAssembly.
 
 diff --git a/crates/cargo-resolver/src/context/mod.rs b/crates/cargo-resolver/src/context/mod.rs
 new file mode 100644
-index 000000000..a6e246927
+index 0000000000000000000000000000000000000000..a6e246927f39f250c88155ff9fc2d71e766c219c
 --- /dev/null
 +++ b/crates/cargo-resolver/src/context/mod.rs
 @@ -0,0 +1,515 @@
@@ -544,7 +544,7 @@ index 000000000..a6e246927
 +}
 diff --git a/crates/cargo-resolver/src/shell.rs b/crates/cargo-resolver/src/shell.rs
 new file mode 100644
-index 000000000..76ff2909a
+index 0000000000000000000000000000000000000000..76ff2909a75a8d9c4a93d46eb8e5156a4b0f269b
 --- /dev/null
 +++ b/crates/cargo-resolver/src/shell.rs
 @@ -0,0 +1,262 @@
