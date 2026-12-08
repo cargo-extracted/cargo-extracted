@@ -180,9 +180,13 @@ def export_patches() -> list[Path]:
     written: list[Path] = []
     for directory, rev_range in ranges:
         directory.mkdir(parents=True, exist_ok=True)
+        # Full blob hashes: `git am -3` rebuilds its merge base from the
+        # `index` lines, and a `--filter=blob:none` clone can only fetch a
+        # missing blob by its full hash.
         out = git(
             "format-patch",
             "-M",
+            "--full-index",
             "--zero-commit",
             "--no-signature",
             "-o",
