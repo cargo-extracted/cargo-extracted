@@ -89,7 +89,7 @@ modules they name that are not moved files arrive in the following patches.
 
 diff --git a/crates/cargo-resolver/Cargo.toml b/crates/cargo-resolver/Cargo.toml
 new file mode 100644
-index 000000000..16645d8e5
+index 0000000000000000000000000000000000000000..16645d8e524d30dd267382b1a4ccb8bfef4af84e
 --- /dev/null
 +++ b/crates/cargo-resolver/Cargo.toml
 @@ -0,0 +1,41 @@
@@ -136,7 +136,7 @@ index 000000000..16645d8e5
 +workspace = true
 diff --git a/crates/cargo-resolver/README.md b/crates/cargo-resolver/README.md
 new file mode 100644
-index 000000000..b9ccf43f0
+index 0000000000000000000000000000000000000000..b9ccf43f02e84d4d36664ee1d5a06faf3f9d1520
 --- /dev/null
 +++ b/crates/cargo-resolver/README.md
 @@ -0,0 +1,40 @@
@@ -182,7 +182,7 @@ index 000000000..b9ccf43f0
 +License: MIT OR Apache-2.0, Cargo's.
 diff --git a/crates/cargo-resolver/src/collections.rs b/crates/cargo-resolver/src/collections.rs
 new file mode 100644
-index 000000000..7a1be1750
+index 0000000000000000000000000000000000000000..7a1be1750056cfa0d54b0833bbafd80e12b6621b
 --- /dev/null
 +++ b/crates/cargo-resolver/src/collections.rs
 @@ -0,0 +1,10 @@
@@ -198,7 +198,7 @@ index 000000000..7a1be1750
 +pub type IndexSet<V> = indexmap::IndexSet<V, rustc_hash::FxBuildHasher>;
 diff --git a/crates/cargo-resolver/src/compiler/mod.rs b/crates/cargo-resolver/src/compiler/mod.rs
 new file mode 100644
-index 000000000..8c3129659
+index 0000000000000000000000000000000000000000..8c3129659d997af6e63d0c9ce999462718118ba1
 --- /dev/null
 +++ b/crates/cargo-resolver/src/compiler/mod.rs
 @@ -0,0 +1,13 @@
@@ -217,7 +217,7 @@ index 000000000..8c3129659
 +pub use self::target_info::{Rustc, RustcTargetData};
 diff --git a/crates/cargo-resolver/src/lib.rs b/crates/cargo-resolver/src/lib.rs
 new file mode 100644
-index 000000000..b12d29051
+index 0000000000000000000000000000000000000000..b12d2905143afabff48fa7be59a41a98d207713e
 --- /dev/null
 +++ b/crates/cargo-resolver/src/lib.rs
 @@ -0,0 +1,90 @@
@@ -353,7 +353,7 @@ rename from src/resolver/version_prefs.rs
 rename to crates/cargo-resolver/src/resolver/version_prefs.rs
 diff --git a/crates/cargo-resolver/src/sources/mod.rs b/crates/cargo-resolver/src/sources/mod.rs
 new file mode 100644
-index 000000000..08d37940b
+index 0000000000000000000000000000000000000000..08d37940b6a10a1702a28c3f19c9e204d4d0509d
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/mod.rs
 @@ -0,0 +1,25 @@
@@ -416,7 +416,7 @@ rename from src/util/local_poll_adapter.rs
 rename to crates/cargo-resolver/src/util/local_poll_adapter.rs
 diff --git a/crates/cargo-resolver/src/util/mod.rs b/crates/cargo-resolver/src/util/mod.rs
 new file mode 100644
-index 000000000..92d2e3d21
+index 0000000000000000000000000000000000000000..92d2e3d2118a69187c828de92c3e4e96f219632d
 --- /dev/null
 +++ b/crates/cargo-resolver/src/util/mod.rs
 @@ -0,0 +1,52 @@
@@ -494,7 +494,7 @@ rename from src/workspace/features.rs
 rename to crates/cargo-resolver/src/workspace/features.rs
 diff --git a/crates/cargo-resolver/src/workspace/mod.rs b/crates/cargo-resolver/src/workspace/mod.rs
 new file mode 100644
-index 000000000..0217ef490
+index 0000000000000000000000000000000000000000..0217ef490a90d40d8349569a12a27b4abe0e5f19
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/mod.rs
 @@ -0,0 +1,35 @@

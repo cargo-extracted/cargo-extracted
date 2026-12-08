@@ -27,7 +27,7 @@ path dependency, finds nothing.
 
 diff --git a/crates/cargo-resolver/src/compiler/target_info.rs b/crates/cargo-resolver/src/compiler/target_info.rs
 new file mode 100644
-index 000000000..703a49a70
+index 0000000000000000000000000000000000000000..703a49a70a96d68c81e9a3b6f1ce27c7302477eb
 --- /dev/null
 +++ b/crates/cargo-resolver/src/compiler/target_info.rs
 @@ -0,0 +1,91 @@
@@ -124,7 +124,7 @@ index 000000000..703a49a70
 +}
 diff --git a/crates/cargo-resolver/src/sources/path.rs b/crates/cargo-resolver/src/sources/path.rs
 new file mode 100644
-index 000000000..27b26fa9e
+index 0000000000000000000000000000000000000000..27b26fa9e2cb4958bdc5222aa5293ccd8b1250e1
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/path.rs
 @@ -0,0 +1,38 @@
@@ -168,7 +168,7 @@ index 000000000..27b26fa9e
 +}
 diff --git a/crates/cargo-resolver/src/workspace/manifest.rs b/crates/cargo-resolver/src/workspace/manifest.rs
 new file mode 100644
-index 000000000..9370ee2bc
+index 0000000000000000000000000000000000000000..9370ee2bc44b805799025ab1c53db773aab5fc16
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/manifest.rs
 @@ -0,0 +1,54 @@
@@ -228,7 +228,7 @@ index 000000000..9370ee2bc
 +}
 diff --git a/crates/cargo-resolver/src/workspace/package.rs b/crates/cargo-resolver/src/workspace/package.rs
 new file mode 100644
-index 000000000..c460dd0d4
+index 0000000000000000000000000000000000000000..c460dd0d4ab358b0f14cbeac8937b19743e1c048
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/package.rs
 @@ -0,0 +1,121 @@
@@ -355,7 +355,7 @@ index 000000000..c460dd0d4
 +}
 diff --git a/crates/cargo-resolver/src/workspace/workspace.rs b/crates/cargo-resolver/src/workspace/workspace.rs
 new file mode 100644
-index 000000000..74d6f608b
+index 0000000000000000000000000000000000000000..74d6f608b468f114efd5409067b291d2f2f37e0f
 --- /dev/null
 +++ b/crates/cargo-resolver/src/workspace/workspace.rs
 @@ -0,0 +1,138 @@
