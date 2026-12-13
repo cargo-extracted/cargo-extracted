@@ -23,7 +23,7 @@ name `cargo`, so its files, written against `cargo::…`, are unchanged.
  5 files changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/crates/cargo-resolver/src/resolver/mod.rs b/crates/cargo-resolver/src/resolver/mod.rs
-index d696078071f076c74f604361d38752937df7ce2e..6b90eea10ae19eb01204e89d6f894a5e01916df0 100644
+index 6ee740ece9ff7d25d78df129a71bca6465598999..baf0cd58104b86774ccddd390dbb19e3f8764176 100644
 --- a/crates/cargo-resolver/src/resolver/mod.rs
 +++ b/crates/cargo-resolver/src/resolver/mod.rs
 @@ -86,15 +86,15 @@ pub use self::version_prefs::PublishAgeViolation;
@@ -51,10 +51,10 @@ index d696078071f076c74f604361d38752937df7ce2e..6b90eea10ae19eb01204e89d6f894a5e
  /// Builds the list of all packages required to build the first argument.
  ///
 diff --git a/crates/cargo-resolver/src/workspace/dependency.rs b/crates/cargo-resolver/src/workspace/dependency.rs
-index 345c384c4bbfb7a3542f650f347242ca31a0de59..01781ab214803fedc67aacc7f59a7f4458cb0912 100644
+index ff448567a4e5ef65da2c1b25b40abbfa61210d5e..855ae51d7a8d71de935c9003f0791d4226019629 100644
 --- a/crates/cargo-resolver/src/workspace/dependency.rs
 +++ b/crates/cargo-resolver/src/workspace/dependency.rs
-@@ -451,7 +451,7 @@ impl Dependency {
+@@ -452,7 +452,7 @@ impl Dependency {
          self
      }
  
@@ -63,7 +63,7 @@ index 345c384c4bbfb7a3542f650f347242ca31a0de59..01781ab214803fedc67aacc7f59a7f44
          Arc::make_mut(&mut self.inner).artifact = Some(artifact);
      }
  
-@@ -502,7 +502,7 @@ impl ser::Serialize for Artifact {
+@@ -503,7 +503,7 @@ impl ser::Serialize for Artifact {
  }
  
  impl Artifact {
@@ -73,7 +73,7 @@ index 345c384c4bbfb7a3542f650f347242ca31a0de59..01781ab214803fedc67aacc7f59a7f44
          is_lib: bool,
          target: Option<&str>,
 diff --git a/crates/cargo-resolver/src/workspace/features.rs b/crates/cargo-resolver/src/workspace/features.rs
-index 2775fa6dc67087f02515ccd07c98e3d8330d33d9..466137a12bfcfff569a8facf6bd52b24b929d79a 100644
+index 46cfebf51f3f80f91a8723f918f275c45f98af6f..8f4255bef5c2ae5e3c7b3aef3cc2c7568e60f236 100644
 --- a/crates/cargo-resolver/src/workspace/features.rs
 +++ b/crates/cargo-resolver/src/workspace/features.rs
 @@ -125,6 +125,7 @@ use std::path::PathBuf;
@@ -101,10 +101,10 @@ index 2775fa6dc67087f02515ccd07c98e3d8330d33d9..466137a12bfcfff569a8facf6bd52b24
          use Edition::*;
          match self {
 diff --git a/crates/cargo-resolver/src/workspace/source_id.rs b/crates/cargo-resolver/src/workspace/source_id.rs
-index 6d71808c9eae32812d92193aad0ec133a1f9326d..1b1c73219c022956f0f2e4bcc72fdc70296c0796 100644
+index 47cbf267bd1c5374a0585d468e3582372d8b43e4..ab4441f42c662d5e9fb107718df65d16625bb508 100644
 --- a/crates/cargo-resolver/src/workspace/source_id.rs
 +++ b/crates/cargo-resolver/src/workspace/source_id.rs
-@@ -145,7 +145,7 @@ impl SourceId {
+@@ -148,7 +148,7 @@ impl SourceId {
      /// ## Example
      ///
      /// ```
@@ -113,7 +113,7 @@ index 6d71808c9eae32812d92193aad0ec133a1f9326d..1b1c73219c022956f0f2e4bcc72fdc70
      /// SourceId::from_url("git+https://github.com/alexcrichton/\
      ///                     libssh2-static-sys#80e71a3021618eb05\
      ///                     656c58fb7c5ef5f12bc747f");
-@@ -396,6 +396,7 @@ impl SourceId {
+@@ -399,6 +399,7 @@ impl SourceId {
      }
  
      /// Creates an implementation of `Source` corresponding to this ID.
