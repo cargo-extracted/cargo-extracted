@@ -16,6 +16,10 @@ pub use self::registry::{
 };
 pub use self::source::{QueryKind, Source};
 
+/// Cargo's `BuiltinSource`. Only named by an import here; see the module docs.
+#[doc(hidden)]
+pub struct BuiltinSource;
+
 /// Cargo's `DirectorySource`. Only named by an import here; see the module docs.
 #[doc(hidden)]
 pub struct DirectorySource;
