@@ -38,7 +38,7 @@ Cargo's configuration deserializer.
  create mode 100644 crates/cargo-resolver/src/workspace/registry.rs
 
 diff --git a/Cargo.toml b/Cargo.toml
-index b04c62666ed6dd1cae8817eba66c0ba31c91d7a9..d2e0789a3755e21ac12d5349e42b207197259088 100644
+index 2154ac9621ad9a356c26d6b83a678512f9a1d51e..22f54ac49347e7a4b40ff9b8f04a8f9468a5e2af 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -17,6 +17,10 @@ license = "MIT OR Apache-2.0"

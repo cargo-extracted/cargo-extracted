@@ -73,7 +73,7 @@ index ff448567a4e5ef65da2c1b25b40abbfa61210d5e..855ae51d7a8d71de935c9003f0791d42
          is_lib: bool,
          target: Option<&str>,
 diff --git a/crates/cargo-resolver/src/workspace/features.rs b/crates/cargo-resolver/src/workspace/features.rs
-index 46cfebf51f3f80f91a8723f918f275c45f98af6f..8f4255bef5c2ae5e3c7b3aef3cc2c7568e60f236 100644
+index cb55edf50a01c7849a56b99f95bec6489e8f6749..af32b610044add376440a8107af2b8c9dc0abb92 100644
 --- a/crates/cargo-resolver/src/workspace/features.rs
 +++ b/crates/cargo-resolver/src/workspace/features.rs
 @@ -125,6 +125,7 @@ use std::path::PathBuf;
@@ -101,10 +101,10 @@ index 46cfebf51f3f80f91a8723f918f275c45f98af6f..8f4255bef5c2ae5e3c7b3aef3cc2c756
          use Edition::*;
          match self {
 diff --git a/crates/cargo-resolver/src/workspace/source_id.rs b/crates/cargo-resolver/src/workspace/source_id.rs
-index 47cbf267bd1c5374a0585d468e3582372d8b43e4..ab4441f42c662d5e9fb107718df65d16625bb508 100644
+index 659c8185c65d274516d4cef835b662d9968d4568..c348cf59e7e91d0e3b5354030d18ea97efa4414b 100644
 --- a/crates/cargo-resolver/src/workspace/source_id.rs
 +++ b/crates/cargo-resolver/src/workspace/source_id.rs
-@@ -148,7 +148,7 @@ impl SourceId {
+@@ -150,7 +150,7 @@ impl SourceId {
      /// ## Example
      ///
      /// ```
@@ -113,7 +113,7 @@ index 47cbf267bd1c5374a0585d468e3582372d8b43e4..ab4441f42c662d5e9fb107718df65d16
      /// SourceId::from_url("git+https://github.com/alexcrichton/\
      ///                     libssh2-static-sys#80e71a3021618eb05\
      ///                     656c58fb7c5ef5f12bc747f");
-@@ -399,6 +399,7 @@ impl SourceId {
+@@ -406,6 +406,7 @@ impl SourceId {
      }
  
      /// Creates an implementation of `Source` corresponding to this ID.
