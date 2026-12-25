@@ -98,27 +98,35 @@ jobs:
             echo "::error::the ${{ steps.token.outputs.kind }} token cannot push to this repository. For a fine-grained PAT, check that Contents is 'Read and write', that the resource owner is the organization, and that the organization has approved it."
             exit 1
           fi
+          tip=$(git rev-parse origin/main)
+          created=true
           if git ls-remote --exit-code --heads origin "$BASE" >/dev/null; then
-            git checkout -q -B work "origin/$BASE"
-            echo "created=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            created=false
+            # A branch with commits of its own has been synced; carry on from
+            # it. A release branch that is still part of main was cut and
+            # never synced, so its series is main's and it is cut again below.
+            if [ "$BASE" = main ] || ! git merge-base --is-ancestor "origin/$BASE" "$tip"; then
+              git checkout -q -B work "origin/$BASE"
+              echo "created=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           # First sync onto a release branch. The branch starts at main's tip,
           # so it has the current tooling. The patch series comes from the
-          # main commit whose pin is an ancestor of the release, the one
-          # rebased just before Cargo's branch point, so the sync only has
-          # the release branch's backports to absorb.
+          # main commit `branch-point` picks: the first whose series applies
+          # to the release's own commit and builds, starting with the pins
+          # from before Cargo's branch point. The tree is still generated from
+          # the commit the release shipped; only the series is chosen.
           upstream=$(python3 sync/sync.py resolve "$TARGET" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"])')
           point=$(python3 sync/sync.py branch-point "$upstream" --ref origin/main --no-fetch)
-          tip=$(git rev-parse origin/main)
           echo "cutting $BASE from main (${tip:0:10}) for rust-lang/cargo@${upstream:0:10}"
           git push origin "$tip:refs/heads/$BASE"
           git checkout -q -B work "$tip"
           if [ "$point" != "$tip" ]; then
-            echo "taking the patch series from ${point:0:10}, the last pin before Cargo's branch point"
+            echo "taking the patch series from ${point:0:10}"
             git rm -rq patches && git checkout "$point" -- patches
           fi
-          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "created=$created" >> "$GITHUB_OUTPUT"
 
       - name: Sync
         id: sync

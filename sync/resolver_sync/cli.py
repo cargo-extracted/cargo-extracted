@@ -13,7 +13,8 @@ Subcommands:
   export-patches            Regenerate patches/ after resolving conflicts.
   drift <old> <new>         Report upstream changes between two commits.
   branch-point <commit>     Print the commit whose patch series a release
-                            branch for an upstream commit starts from.
+                            branch for an upstream commit starts from: the
+                            first that applies to that commit and builds.
   plan                      Print, as JSON, which branch to sync to what for
                             each channel; the scheduled workflow's matrix.
   markdown <report.json>    Render a sync report for a pull request body.
@@ -31,12 +32,14 @@ Exit codes for `verify`: 0 identical, 1 error, 2 patch conflict, 4 deviation.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 from sync.resolver_sync.channels import plan, resolve_target
@@ -47,8 +50,10 @@ from sync.resolver_sync.common import (
     EXIT_ERROR,
     EXIT_OK,
     EXIT_UNCHANGED,
+    PATCHES,
     PIN,
     ROOT,
+    TRIAL,
     VERIFY,
     WORK,
     SyncError,
@@ -261,42 +266,112 @@ def cmd_drift(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def try_series(cfg: Toml, sha: str, commit: str, channel: str) -> str:
+    """Apply one repository commit's patch series to an upstream commit and build the result.
+
+    Nothing in the repository is touched: the series is read out of ``sha``
+    and the tree is generated under ``.sync/trial``, the way ``verify`` does.
+
+    Args:
+        cfg: Tool configuration.
+        sha: The repository commit whose ``patches/`` to try.
+        commit: The full upstream commit hash to apply them to.
+        channel: The channel the tree is generated for.
+
+    Returns:
+        ``builds`` when the generated workspace passes ``cargo check``,
+        ``applies`` when the series applies but the result does not build,
+        and ``conflicts`` when ``git am -3`` stops.
+    """
+    tree = TRIAL / "tree"
+    for scratch in (TRIAL / "series", tree):
+        shutil.rmtree(scratch, ignore_errors=True)
+        scratch.mkdir(parents=True)
+    patches = str(PATCHES.relative_to(ROOT))
+    archive = subprocess.run(
+        ["git", "archive", sha, "--", patches], cwd=ROOT, check=True, capture_output=True
+    ).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(TRIAL / "series", filter="data")
+
+    prepare_worktree(commit)
+    conflict = apply_patches(series=TRIAL / "series" / patches)
+    if conflict:
+        log(f"{sha[:10]}: patch {conflict['patch_number']} does not apply")
+        return "conflicts"
+    for rel in kept_paths(cfg):
+        shutil.copytree(ROOT / rel, tree / rel, ignore=shutil.ignore_patterns("target"))
+    info: Toml = {"target": commit, "channel": channel, "commit": commit}
+    check = ["cargo", "check", "--workspace", "--all-targets", "--locked"]
+    try:
+        regenerate(cfg, info, commit, None, tree, lock=True)
+        run([*check, "--target-dir", str(TRIAL / "target")], cwd=tree)
+    except (SyncError, subprocess.CalledProcessError) as e:
+        detail = e.stderr if isinstance(e, subprocess.CalledProcessError) else str(e)
+        errors = [line for line in detail.splitlines() if line.startswith("error")]
+        log(f"{sha[:10]}: applies, but the result does not build")
+        for line in errors[:5]:
+            log(f"  {line}")
+        return "applies"
+    log(f"{sha[:10]}: applies and builds")
+    return "builds"
+
+
 def cmd_branch_point(args: argparse.Namespace) -> int:
     """Print the commit whose patch series a new release branch should start from.
 
-    The newest commit on ``--ref`` (``main`` by default) whose
-    ``upstream.toml`` pins an ancestor of the upstream commit: the series
-    there was rebased just before Cargo's branch point, so only the backports
-    on the release branch remain to be absorbed. The branch itself is cut
-    from the tip of ``--ref``, for the current tooling; only ``patches/`` is
-    taken from here. When there is no such commit, because this repository
-    started after the upstream branch was cut, the oldest pinned commit is
-    printed with a warning.
+    The candidates are the commits on ``--ref`` (``main`` by default) that
+    changed ``upstream.toml``. Those pinning an ancestor of the upstream
+    commit come first, newest first: the series there was rebased just before
+    Cargo's branch point, so only the backports on the release branch remain
+    to be absorbed. The rest follow, newest first, for a release whose branch
+    was cut before this repository's history starts.
+
+    Each candidate's series is applied to the upstream commit itself and the
+    generated workspace is built; the first one that builds is printed. A
+    series that merely applies is no evidence, since a later one may carry a
+    stand-in the older lacks. When none builds, the first that applies is
+    printed with a warning, and failing that the first candidate, so the
+    sync still has something to open a pull request or a conflict issue
+    with. The branch itself is cut from the tip of ``--ref``, for the current
+    tooling; only ``patches/`` is taken from the commit printed here.
     """
     cfg = load_config()
     if not args.no_fetch:
         ensure_clone(upstream_repo(args, cfg))
     upstream = resolve_commit(args.commit)
     pin_path = str(PIN.relative_to(ROOT))
-    pinned: list[tuple[str, str]] = []
+    ancestors: list[str] = []
+    others: list[str] = []
     for sha in git("log", "--format=%H", args.ref, "--", pin_path, cwd=ROOT).split():
         text = git("show", f"{sha}:{pin_path}", cwd=ROOT, check=False)
         if m := re.search(r'^commit = "([0-9a-f]+)"', text, re.MULTILINE):
-            pinned.append((sha, m[1]))
-    if not pinned:
+            is_ancestor = ["git", "merge-base", "--is-ancestor", m[1], upstream]
+            found = run(is_ancestor, cwd=CLONE, check=False).returncode == 0
+            (ancestors if found else others).append(sha)
+    candidates = ancestors + others
+    if not candidates:
         raise SyncError(f"no commit on {args.ref} has an {pin_path}")
-    for sha, pin in pinned:
-        is_ancestor = ["git", "merge-base", "--is-ancestor", pin, upstream]
-        if run(is_ancestor, cwd=CLONE, check=False).returncode == 0:
-            log(f"{sha[:10]} pins {pin[:10]}, an ancestor of {upstream[:10]}")
-            print(sha)
-            return EXIT_OK
-    sha, pin = pinned[-1]
+    if not ancestors:
+        log(f"no commit on {args.ref} pins an ancestor of {upstream[:10]}; trying them all")
+
+    applies = None
+    try:
+        for sha in candidates:
+            outcome = try_series(cfg, sha, upstream, args.channel)
+            if outcome == "builds":
+                print(sha)
+                return EXIT_OK
+            if outcome == "applies" and applies is None:
+                applies = sha
+    finally:
+        remove_worktree()
+    fallback = applies or candidates[0]
     log(
-        f"warning: no commit on {args.ref} pins an ancestor of {upstream[:10]}; "
-        f"falling back to the oldest, {sha[:10]} (pins {pin[:10]})"
+        f"warning: no patch series on {args.ref} builds against {upstream[:10]}; falling back "
+        f"to {fallback[:10]}, which {'applies' if applies else 'does not apply either'}"
     )
-    print(sha)
+    print(fallback)
     return EXIT_OK
 
 
@@ -384,6 +459,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     s.add_argument("commit", help="upstream Cargo commit the release branch will track")
     s.add_argument("--ref", default="main", help="where to look (default: main)")
+    s.add_argument(
+        "--channel",
+        default="stable",
+        help="channel the trial trees are generated for (default: stable)",
+    )
     s.add_argument("--no-fetch", action="store_true")
     s.set_defaults(fn=cmd_branch_point)
 
