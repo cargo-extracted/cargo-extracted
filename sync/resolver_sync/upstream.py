@@ -86,23 +86,28 @@ def remove_worktree() -> None:
         git("worktree", "prune")
 
 
-def patch_files() -> list[Path]:
+def patch_files(series: Path = PATCHES) -> list[Path]:
     """Return the patch series in application order.
 
     Upstream-candidate patches (``patches/upstream/``) come first: they keep
     Cargo building and are what gets sent to rust-lang/cargo. The extraction
     patches follow.
 
+    Args:
+        series: The directory holding the series; the repository's
+            ``patches/`` unless another commit's copy is being tried.
+
     Raises:
-        SyncError: If ``patches/`` is empty.
+        SyncError: If the directory has no patches.
     """
-    patches = sorted(UPSTREAM_PATCHES.glob("*.patch")) + sorted(PATCHES.glob("*.patch"))
+    upstream = series / UPSTREAM_PATCHES.relative_to(PATCHES)
+    patches = sorted(upstream.glob("*.patch")) + sorted(series.glob("*.patch"))
     if not patches:
-        raise SyncError(f"no patches found in {PATCHES}")
+        raise SyncError(f"no patches found in {series}")
     return patches
 
 
-def apply_patches(three_way: bool = True) -> Toml | None:
+def apply_patches(three_way: bool = True, series: Path = PATCHES) -> Toml | None:
     """Replay the patch series onto the scratch worktree with ``git am``.
 
     Args:
@@ -111,6 +116,7 @@ def apply_patches(three_way: bool = True) -> Toml | None:
             a newer upstream commit. ``verify`` does not: the committed series
             is expected to be rebased onto the pinned commit by
             :func:`export_patches`, so it has to apply as plain patches.
+        series: The directory holding the series, as for :func:`patch_files`.
 
     Returns:
         ``None`` on success. On failure, a dict with the failing patch's
@@ -118,7 +124,7 @@ def apply_patches(three_way: bool = True) -> Toml | None:
         git's ``output``. The worktree is left mid-``am`` for a human to
         resolve.
     """
-    patches = patch_files()
+    patches = patch_files(series)
     flags = ["-3"] if three_way else []
     log(f"applying {len(patches)} patches with git am {' '.join(flags)}".rstrip())
     proc = run(["git", "am", *flags, "--no-gpg-sign", *map(str, patches)], cwd=WORK, check=False)

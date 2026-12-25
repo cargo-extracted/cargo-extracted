@@ -173,7 +173,7 @@ the `crates-io` environment.
 | Branch | Fed by |
 |---|---|
 | `main` | a sync to `nightly-<yesterday>`, auto-merged when CI passes |
-| `rust-1.XX.0` | cut from `main`'s tip when a Rust release first resolves onto Cargo's branch of that name, with `patches/` taken from the `main` commit whose pin precedes Cargo's branch point (`sync.py branch-point`), then synced to the release as a pull request merged by a human; point releases arrive the same way |
+| `rust-1.XX.0` | cut from `main`'s tip when a Rust release first resolves onto Cargo's branch of that name, with `patches/` taken from the first `main` commit whose series applies to the release's commit and builds, the pins preceding Cargo's branch point tried first (`sync.py branch-point`), then synced to the release as a pull request merged by a human; point releases arrive the same way |
 | `sync/<branch>` | the pending sync, force-pushed; one open pull request each |
 
 Nightly is resolved through the dated manifests under `dist/YYYY-MM-DD/`, a
