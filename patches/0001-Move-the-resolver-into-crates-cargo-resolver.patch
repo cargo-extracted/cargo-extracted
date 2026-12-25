@@ -30,7 +30,7 @@ modules they name that are not moved files arrive in the following patches.
  .../cargo-resolver/src}/resolver/resolve.rs   |  0
  .../cargo-resolver/src}/resolver/types.rs     |  0
  .../src}/resolver/version_prefs.rs            |  0
- crates/cargo-resolver/src/sources/mod.rs      | 29 ++++++
+ crates/cargo-resolver/src/sources/mod.rs      | 25 ++++++
  .../cargo-resolver/src}/util/canonical_url.rs |  0
  .../cargo-resolver/src}/util/edit_distance.rs |  0
  .../cargo-resolver/src}/util/graph.rs         |  0
@@ -50,7 +50,7 @@ modules they name that are not moved files arrive in the following patches.
  .../src}/workspace/package_id_spec.rs         |  0
  .../src}/workspace/source_id.rs               |  0
  .../cargo-resolver/src}/workspace/summary.rs  |  0
- 35 files changed, 310 insertions(+)
+ 35 files changed, 306 insertions(+)
  create mode 100644 crates/cargo-resolver/Cargo.toml
  create mode 100644 crates/cargo-resolver/README.md
  create mode 100644 crates/cargo-resolver/src/collections.rs
@@ -353,10 +353,10 @@ rename from src/resolver/version_prefs.rs
 rename to crates/cargo-resolver/src/resolver/version_prefs.rs
 diff --git a/crates/cargo-resolver/src/sources/mod.rs b/crates/cargo-resolver/src/sources/mod.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..5186029bcec4c00ff3d2f3d71a8905236ba391a6
+index 0000000000000000000000000000000000000000..08d37940b6a10a1702a28c3f19c9e204d4d0509d
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/mod.rs
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,25 @@
 +//! The paths Cargo's `sources` module provides to the moved files.
 +//!
 +//! Cargo's sources stay in Cargo. What the resolver uses from here is the
@@ -374,10 +374,6 @@ index 0000000000000000000000000000000000000000..5186029bcec4c00ff3d2f3d71a890523
 +    RegistrySource,
 +};
 +pub use self::source::{QueryKind, Source};
-+
-+/// Cargo's `BuiltinSource`. Only named by an import here; see the module docs.
-+#[doc(hidden)]
-+pub struct BuiltinSource;
 +
 +/// Cargo's `DirectorySource`. Only named by an import here; see the module docs.
 +#[doc(hidden)]
