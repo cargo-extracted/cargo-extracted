@@ -16,17 +16,16 @@ changes to them.
 `GlobalContext::get` sets, in place of the private serde protocol of
 Cargo's configuration deserializer.
 ---
- Cargo.toml                                    |   4 +
  .../src/compiler/compile_kind.rs              | 184 ++++++++++++++++++
  crates/cargo-resolver/src/context/value.rs    | 159 +++++++++++++++
- crates/cargo-resolver/src/sources/registry.rs |  94 +++++++++
+ crates/cargo-resolver/src/sources/registry.rs |  78 ++++++++
  crates/cargo-resolver/src/sources/source.rs   |  33 ++++
  crates/cargo-resolver/src/util/errors.rs      |  47 +++++
  crates/cargo-resolver/src/util/network/mod.rs |  17 ++
  crates/cargo-resolver/src/version.rs          |  39 ++++
  crates/cargo-resolver/src/workspace/parser.rs |  11 ++
  .../cargo-resolver/src/workspace/registry.rs  |  47 +++++
- 10 files changed, 635 insertions(+)
+ 9 files changed, 615 insertions(+)
  create mode 100644 crates/cargo-resolver/src/compiler/compile_kind.rs
  create mode 100644 crates/cargo-resolver/src/context/value.rs
  create mode 100644 crates/cargo-resolver/src/sources/registry.rs
@@ -37,21 +36,6 @@ Cargo's configuration deserializer.
  create mode 100644 crates/cargo-resolver/src/workspace/parser.rs
  create mode 100644 crates/cargo-resolver/src/workspace/registry.rs
 
-diff --git a/Cargo.toml b/Cargo.toml
-index 2154ac9621ad9a356c26d6b83a678512f9a1d51e..22f54ac49347e7a4b40ff9b8f04a8f9468a5e2af 100644
---- a/Cargo.toml
-+++ b/Cargo.toml
-@@ -17,6 +17,10 @@ license = "MIT OR Apache-2.0"
- repository = "https://github.com/rust-lang/cargo"
- 
- [workspace.dependencies]
-+
-+# cargo-extracted: the names the extracted crates use for one another.
-+# Added by sync/sync.py and not committed; the generated workspace has them.
-+cargo-resolver = { package = "cargo-ext-resolver", path = "crates/cargo-resolver" }
- annotate-snippets = { version = "0.12.18", features = ["simd"] }
- anstream = "1.0.0"
- anstyle = "1.0.14"
 diff --git a/crates/cargo-resolver/src/compiler/compile_kind.rs b/crates/cargo-resolver/src/compiler/compile_kind.rs
 new file mode 100644
 index 0000000000000000000000000000000000000000..6db5a887031191241ffbfdbc06cbe7ce1674dc89
@@ -409,10 +393,10 @@ index 0000000000000000000000000000000000000000..6704508f1e0a79a165f626fd12a0ff46
 +}
 diff --git a/crates/cargo-resolver/src/sources/registry.rs b/crates/cargo-resolver/src/sources/registry.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..5a2329021d178e6bf4b5e58442decd94cee7e563
+index 0000000000000000000000000000000000000000..629eeb941acb24b3ea66b832692f0af6e228c2a4
 --- /dev/null
 +++ b/crates/cargo-resolver/src/sources/registry.rs
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,78 @@
 +//! From Cargo's `sources/registry/mod.rs` and `sources/registry/index/mod.rs`:
 +//! the crates.io constants and [`IndexSummary`].
 +
@@ -436,8 +420,6 @@ index 0000000000000000000000000000000000000000..5a2329021d178e6bf4b5e58442decd94
 +pub enum IndexSummary {
 +    /// Available for consideration
 +    Candidate(Summary),
-+    /// Unavailable within its registry
-+    Unavailable(Summary),
 +    /// Yanked within its registry
 +    Yanked(Summary),
 +    /// Not available as we are offline and create is not downloaded yet
@@ -455,7 +437,6 @@ index 0000000000000000000000000000000000000000..5a2329021d178e6bf4b5e58442decd94
 +    pub fn as_summary_unchecked(&self) -> &Summary {
 +        match self {
 +            IndexSummary::Candidate(sum)
-+            | IndexSummary::Unavailable(sum)
 +            | IndexSummary::Yanked(sum)
 +            | IndexSummary::Offline(sum)
 +            | IndexSummary::Unsupported(sum, _)
@@ -466,7 +447,6 @@ index 0000000000000000000000000000000000000000..5a2329021d178e6bf4b5e58442decd94
 +    pub fn map_summary(self, f: impl Fn(Summary) -> Summary) -> Self {
 +        match self {
 +            IndexSummary::Candidate(s) => IndexSummary::Candidate(f(s)),
-+            IndexSummary::Unavailable(s) => IndexSummary::Unavailable(f(s)),
 +            IndexSummary::Yanked(s) => IndexSummary::Yanked(f(s)),
 +            IndexSummary::Offline(s) => IndexSummary::Offline(f(s)),
 +            IndexSummary::Unsupported(s, v) => IndexSummary::Unsupported(f(s), v.clone()),
@@ -479,21 +459,9 @@ index 0000000000000000000000000000000000000000..5a2329021d178e6bf4b5e58442decd94
 +        self.as_summary_unchecked().package_id()
 +    }
 +
-+    /// Returns `true` if the index summary is [`Unavailable`].
-+    ///
-+    /// [`Unavailable`]: IndexSummary::Unavailable
-+    #[must_use]
-+    pub fn is_unavailable(&self) -> bool {
-+        matches!(self, Self::Unavailable(..))
-+    }
-+
 +    /// Returns `true` if the index summary is [`Yanked`].
 +    ///
-+    /// This will return `false` if the index summary is [`Unavailable`],
-+    /// as this takes priority over `yanked: true`.
-+    ///
 +    /// [`Yanked`]: IndexSummary::Yanked
-+    /// [`Unavailable`]: IndexSummary::Unavailable
 +    #[must_use]
 +    pub fn is_yanked(&self) -> bool {
 +        matches!(self, Self::Yanked(..))

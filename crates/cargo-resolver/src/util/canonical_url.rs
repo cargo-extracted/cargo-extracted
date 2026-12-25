@@ -1,8 +1,6 @@
-use std::hash::{self, Hash};
-
-use url::Url;
-
 use crate::util::errors::CargoResult;
+use std::hash::{self, Hash};
+use url::Url;
 
 /// A newtype wrapper around `Url` which represents a "canonical" version of an
 /// original URL.

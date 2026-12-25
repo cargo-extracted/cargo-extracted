@@ -21,8 +21,6 @@ pub struct RegistrySource;
 pub enum IndexSummary {
     /// Available for consideration
     Candidate(Summary),
-    /// Unavailable within its registry
-    Unavailable(Summary),
     /// Yanked within its registry
     Yanked(Summary),
     /// Not available as we are offline and create is not downloaded yet
@@ -40,7 +38,6 @@ impl IndexSummary {
     pub fn as_summary_unchecked(&self) -> &Summary {
         match self {
             IndexSummary::Candidate(sum)
-            | IndexSummary::Unavailable(sum)
             | IndexSummary::Yanked(sum)
             | IndexSummary::Offline(sum)
             | IndexSummary::Unsupported(sum, _)
@@ -51,7 +48,6 @@ impl IndexSummary {
     pub fn map_summary(self, f: impl Fn(Summary) -> Summary) -> Self {
         match self {
             IndexSummary::Candidate(s) => IndexSummary::Candidate(f(s)),
-            IndexSummary::Unavailable(s) => IndexSummary::Unavailable(f(s)),
             IndexSummary::Yanked(s) => IndexSummary::Yanked(f(s)),
             IndexSummary::Offline(s) => IndexSummary::Offline(f(s)),
             IndexSummary::Unsupported(s, v) => IndexSummary::Unsupported(f(s), v.clone()),
@@ -64,21 +60,9 @@ impl IndexSummary {
         self.as_summary_unchecked().package_id()
     }
 
-    /// Returns `true` if the index summary is [`Unavailable`].
-    ///
-    /// [`Unavailable`]: IndexSummary::Unavailable
-    #[must_use]
-    pub fn is_unavailable(&self) -> bool {
-        matches!(self, Self::Unavailable(..))
-    }
-
     /// Returns `true` if the index summary is [`Yanked`].
     ///
-    /// This will return `false` if the index summary is [`Unavailable`],
-    /// as this takes priority over `yanked: true`.
-    ///
     /// [`Yanked`]: IndexSummary::Yanked
-    /// [`Unavailable`]: IndexSummary::Unavailable
     #[must_use]
     pub fn is_yanked(&self) -> bool {
         matches!(self, Self::Yanked(..))

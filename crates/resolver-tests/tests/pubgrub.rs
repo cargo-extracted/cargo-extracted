@@ -1,4 +1,5 @@
 use cargo::workspace::{Dependency, dependency::DepKind};
+
 use resolver_tests::{
     helpers::{
         ToDep, dep, dep_kind, dep_req, dep_req_kind, pkg, pkg_dep, pkg_dep_link, pkg_dep_with,
