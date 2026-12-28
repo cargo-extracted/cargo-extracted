@@ -864,7 +864,7 @@ macro_rules! unstable_cli_options {
 unstable_cli_options!(
     // Permanently unstable features:
     allow_features: Option<AllowFeatures> = ("Allow *only* the listed unstable features"),
-    embed_metadata: Option<bool> = ("Avoid embedding metadata in library artifacts"),
+    embed_metadata: Option<bool> = ("Avoid embedding metadata in dylib artifacts"),
     print_im_a_teapot: bool,
 
     // All other unstable features.
@@ -1419,7 +1419,7 @@ impl CliUnstable {
             "cargo-lints" => stabilized_warn(k, "1.100", STABILIZED_CARGO_LINTS),
             "min-publish-age" => stabilized_warn(k, "1.100", STABILIZED_MIN_PUBLISH_AGE),
             "trim-paths" => stabilized_warn(k, "1.101", STABILIZED_TRIM_PATHS),
-            "mem-stats" => stabilized_warn(k, "1.103", STABILIZED_MEM_STATS),
+            "mem-stats" => stabilized_warn(k, "1.102", STABILIZED_MEM_STATS),
 
             // Unstable features
             // Sorted alphabetically:

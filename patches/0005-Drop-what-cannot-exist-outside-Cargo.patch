@@ -73,7 +73,7 @@ index ff448567a4e5ef65da2c1b25b40abbfa61210d5e..855ae51d7a8d71de935c9003f0791d42
          is_lib: bool,
          target: Option<&str>,
 diff --git a/crates/cargo-resolver/src/workspace/features.rs b/crates/cargo-resolver/src/workspace/features.rs
-index cb55edf50a01c7849a56b99f95bec6489e8f6749..af32b610044add376440a8107af2b8c9dc0abb92 100644
+index 009b00e61248f4f5826ffc719e89a58f1f78d6e5..cb2e40c7f5688e1e5fad6f25f5fcddfdbe3a523f 100644
 --- a/crates/cargo-resolver/src/workspace/features.rs
 +++ b/crates/cargo-resolver/src/workspace/features.rs
 @@ -125,6 +125,7 @@ use std::path::PathBuf;
