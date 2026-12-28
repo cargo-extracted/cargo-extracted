@@ -1,6 +1,6 @@
 [package]
 name = "cargo-ext-resolver"
-version = "0.103.0-nightly"
+version = "0.104.0-nightly"
 rust-version = "1.100"
 edition.workspace = true
 license.workspace = true
